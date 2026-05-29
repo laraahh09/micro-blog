@@ -22,7 +22,7 @@ export default function Home() {
       setPosts(data.posts)
       setTotal(data.total)
     } catch (feedError) {
-      setError(getApiErrorMessage(feedError, 'Nao foi possivel carregar o feed.'))
+      setError(getApiErrorMessage(feedError, 'Não foi possível carregar as histórias.'))
     } finally {
       setLoading(false)
     }
@@ -39,17 +39,17 @@ export default function Home() {
       <Header />
 
       <main className="mx-auto w-full max-w-5xl px-4 py-8">
-        <section className="rounded-3xl border border-slate-200 bg-slate-50 p-6">
-          <h1 className="text-4xl font-bold text-slate-900">Feed</h1>
-          <p className="mt-2 text-slate-600">Posts publicos mais recentes da comunidade.</p>
+        <section className="rounded-3xl border border-purple-100 bg-gradient-to-br from-purple-50 to-indigo-50 p-6">
+          <h1 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">Histórias Recentes</h1>
+          <p className="mt-2 text-slate-600">Descubra as últimas narrativas compartilhadas pela comunidade.</p>
 
           <div className="mt-6 space-y-4">
-            {loading ? <p className="text-slate-600">Carregando posts...</p> : null}
+            {loading ? <p className="text-slate-600">Carregando histórias...</p> : null}
             {error ? <p className="text-red-600">{error}</p> : null}
 
             {!loading && !error && posts.length === 0 ? (
-              <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-slate-500">
-                Nenhum post publicado ainda.
+              <p className="rounded-2xl border border-dashed border-purple-200 bg-white p-6 text-slate-500">
+                Nenhuma história publicada ainda.
               </p>
             ) : null}
 
@@ -63,22 +63,22 @@ export default function Home() {
               type="button"
               onClick={() => setPage((currentPage) => Math.max(1, currentPage - 1))}
               disabled={page === 1}
-              className="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full border border-purple-200 px-4 py-2 text-sm hover:bg-purple-50 disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
             >
               Anterior
             </button>
 
             <span className="text-sm text-slate-600">
-              Pagina {page} de {totalPages}
+              Página {page} de {totalPages}
             </span>
 
             <button
               type="button"
               onClick={() => setPage((currentPage) => (currentPage < totalPages ? currentPage + 1 : currentPage))}
               disabled={page >= totalPages}
-              className="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full border border-purple-200 px-4 py-2 text-sm hover:bg-purple-50 disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
             >
-              Proxima
+              Próxima
             </button>
           </div>
         </section>

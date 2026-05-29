@@ -22,7 +22,7 @@ export default function Profile() {
 
   async function loadProfile(currentPage: number) {
     if (!username) {
-      setError('Perfil invalido.')
+      setError('Perfil inválido.')
       setLoading(false)
       return
     }
@@ -40,7 +40,7 @@ export default function Profile() {
       setPosts(postsData.posts)
       setTotal(postsData.total)
     } catch (profileError) {
-      setError(getApiErrorMessage(profileError, 'Nao foi possivel carregar o perfil.'))
+      setError(getApiErrorMessage(profileError, 'Não foi possível carregar o perfil.'))
     } finally {
       setLoading(false)
     }
@@ -58,25 +58,25 @@ export default function Profile() {
       <Header />
 
       <main className="mx-auto w-full max-w-5xl px-4 py-8">
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm">
           {loading ? <p className="text-slate-600">Carregando perfil...</p> : null}
           {error ? <p className="text-red-600">{error}</p> : null}
 
           {!loading && !error && profile ? (
             <>
-              <div className="flex flex-col gap-2 border-b border-slate-200 pb-6">
-                <h1 className="text-3xl font-bold text-slate-900">{profile.name}</h1>
+              <div className="flex flex-col gap-2 border-b border-purple-100 pb-6">
+                <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">{profile.name}</h1>
                 <p className="text-slate-500">@{profile.username}</p>
-                <p className="text-slate-700">{profile.bio || 'Este perfil ainda nao possui bio.'}</p>
-                {isOwnProfile ? <p className="text-sm font-medium text-blue-600">Este e o seu perfil publico.</p> : null}
+                <p className="text-slate-700">{profile.bio || 'Este perfil ainda não possui bio.'}</p>
+                {isOwnProfile ? <p className="text-sm font-medium text-purple-600">Este é o seu perfil público.</p> : null}
               </div>
 
               <div className="mt-6 space-y-4">
-                <h2 className="text-2xl font-semibold text-slate-900">Posts</h2>
+                <h2 className="text-2xl font-semibold text-slate-900">Histórias</h2>
 
                 {posts.length === 0 ? (
-                  <p className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-slate-500">
-                    Este perfil ainda nao publicou nenhum post.
+                  <p className="rounded-2xl border border-dashed border-purple-200 bg-purple-50 p-6 text-slate-500">
+                    Este perfil ainda não publicou nenhuma história.
                   </p>
                 ) : null}
 
@@ -90,22 +90,22 @@ export default function Profile() {
                   type="button"
                   onClick={() => setPage((currentPage) => Math.max(1, currentPage - 1))}
                   disabled={page === 1}
-                  className="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-full border border-purple-200 px-4 py-2 text-sm hover:bg-purple-50 disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
                 >
                   Anterior
                 </button>
 
                 <span className="text-sm text-slate-600">
-                  Pagina {page} de {totalPages}
+                  Página {page} de {totalPages}
                 </span>
 
                 <button
                   type="button"
                   onClick={() => setPage((currentPage) => (currentPage < totalPages ? currentPage + 1 : currentPage))}
                   disabled={page >= totalPages}
-                  className="rounded-full border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-full border border-purple-200 px-4 py-2 text-sm hover:bg-purple-50 disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
                 >
-                  Proxima
+                  Próxima
                 </button>
               </div>
             </>

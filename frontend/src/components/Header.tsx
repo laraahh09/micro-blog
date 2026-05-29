@@ -5,46 +5,46 @@ export default function Header() {
   const { isAuthenticated, user, logout } = useAuth()
 
   return (
-    <header className="border-b border-slate-200 bg-white">
+    <header className="border-b border-purple-100 bg-gradient-to-r from-purple-50 to-indigo-50">
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4">
-        <Link to="/" className="text-2xl font-bold text-blue-600">
-          Microblog
+        <Link to="/" className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">
+          Chronicle
         </Link>
 
-        <nav className="flex items-center gap-3 text-sm text-slate-600">
-          <Link to="/" className="hover:text-slate-900">
-            Feed
+        <nav className="flex items-center gap-3 text-sm text-slate-700">
+          <Link to="/" className="hover:text-purple-600 transition-colors">
+            Histórias
           </Link>
 
           {isAuthenticated && user ? (
             <>
-              <Link to={`/perfil/${user.profile.username}`} className="hover:text-slate-900">
-                Meu perfil
+              <Link to={`/perfil/${user.profile.username}`} className="hover:text-purple-600 transition-colors">
+                Meu Perfil
               </Link>
               <Link
                 to="/post/novo"
-                className="rounded-full bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
+                className="rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-2 font-medium text-white hover:shadow-lg transition-shadow"
               >
-                Novo post
+                Compartilhar
               </Link>
               <button
                 type="button"
                 onClick={logout}
-                className="rounded-full border border-slate-300 px-4 py-2 hover:bg-slate-100"
+                className="rounded-full border border-purple-200 px-4 py-2 hover:bg-purple-50 transition-colors"
               >
                 Sair
               </button>
             </>
           ) : (
             <>
-              <Link to="/login" className="hover:text-slate-900">
+              <Link to="/login" className="hover:text-purple-600 transition-colors">
                 Entrar
               </Link>
               <Link
                 to="/register"
-                className="rounded-full bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
+                className="rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-2 font-medium text-white hover:shadow-lg transition-shadow"
               >
-                Cadastrar
+                Criar Conta
               </Link>
             </>
           )}

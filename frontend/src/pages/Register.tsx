@@ -41,7 +41,7 @@ export default function Register() {
 
       navigate('/login')
     } catch (registerError) {
-      setError(getApiErrorMessage(registerError, 'Nao foi possivel concluir o cadastro.'))
+      setError(getApiErrorMessage(registerError, 'Não foi possível concluir o cadastro.'))
     } finally {
       setLoading(false)
     }
@@ -52,9 +52,9 @@ export default function Register() {
       <Header />
 
       <main className="mx-auto flex w-full max-w-5xl items-center justify-center px-4 py-8">
-        <section className="w-full max-w-xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h1 className="text-3xl font-bold text-slate-900">Criar conta</h1>
-          <p className="mt-2 text-slate-600">Preencha os dados para criar seu usuario e perfil publico.</p>
+        <section className="w-full max-w-xl rounded-3xl border border-purple-100 bg-white p-6 shadow-sm">
+          <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">Comece sua Jornada</h1>
+          <p className="mt-2 text-slate-600">Crie sua conta e comece a compartilhar suas histórias com o mundo.</p>
 
           <form onSubmit={handleSubmit} className="mt-6 grid gap-4">
             <div>
@@ -66,7 +66,7 @@ export default function Register() {
                 value={formData.name}
                 onChange={(event) => updateField('name', event.target.value)}
                 autoComplete="name"
-                className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500"
+                className="w-full rounded-2xl border border-purple-200 px-4 py-3 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
                 placeholder="Seu nome"
                 required
               />
@@ -81,7 +81,7 @@ export default function Register() {
                 value={formData.username}
                 onChange={(event) => updateField('username', event.target.value)}
                 autoComplete="username"
-                className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500"
+                className="w-full rounded-2xl border border-purple-200 px-4 py-3 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
                 placeholder="seu_username"
                 required
               />
@@ -97,8 +97,8 @@ export default function Register() {
                 value={formData.email}
                 onChange={(event) => updateField('email', event.target.value)}
                 autoComplete="email"
-                className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500"
-                placeholder="voce@email.com"
+                className="w-full rounded-2xl border border-purple-200 px-4 py-3 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
+                placeholder="seu@email.com"
                 required
               />
             </div>
@@ -113,8 +113,8 @@ export default function Register() {
                 value={formData.password}
                 onChange={(event) => updateField('password', event.target.value)}
                 autoComplete="new-password"
-                className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500"
-                placeholder="Minimo de 6 caracteres"
+                className="w-full rounded-2xl border border-purple-200 px-4 py-3 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
+                placeholder="Mínimo de 6 caracteres"
                 required
               />
             </div>
@@ -127,8 +127,8 @@ export default function Register() {
                 id="bio"
                 value={formData.bio}
                 onChange={(event) => updateField('bio', event.target.value)}
-                className="min-h-28 w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500"
-                placeholder="Conte um pouco sobre voce"
+                className="min-h-28 w-full rounded-2xl border border-purple-200 px-4 py-3 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
+                placeholder="Conte um pouco sobre você"
               />
             </div>
 
@@ -137,15 +137,15 @@ export default function Register() {
             <button
               type="submit"
               disabled={loading}
-              className="rounded-2xl bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
+              className="rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-3 font-semibold text-white hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 transition-shadow"
             >
               {loading ? 'Cadastrando...' : 'Cadastrar'}
             </button>
           </form>
 
           <p className="mt-4 text-sm text-slate-600">
-            Ja possui conta?{' '}
-            <Link to="/login" className="font-medium text-blue-600 hover:text-blue-700">
+            Já possui conta?{' '}
+            <Link to="/login" className="font-medium text-purple-600 hover:text-purple-700">
               Entrar
             </Link>
           </p>

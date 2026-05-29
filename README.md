@@ -1,40 +1,55 @@
-# Microblog Full Stack
+# Chronicle - Plataforma de Histórias Compartilhadas
 
-Projeto de atividade academica para construir um microblog completo com backend em Node.js/Fastify/Prisma/PostgreSQL e frontend em React/Vite/Tailwind.
+Uma plataforma moderna para compartilhar histórias, experiências e momentos do dia a dia com a comunidade. Chronicle permite que você crie, edite e compartilhe suas narrativas pessoais de forma simples e elegante.
 
-## Objetivo
-- Cadastro de usuario
-- Login com JWT
-- Perfil publico por username
-- Criacao, edicao e exclusao de posts pelo dono
-- Feed publico de posts
+## Visão Geral
 
-## Stack
-- Backend: Node.js, Fastify, TypeScript, Prisma, PostgreSQL, JWT
-- Frontend: React, Vite, TypeScript, Tailwind CSS, React Router, Axios
+Chronicle é uma aplicação full-stack que oferece uma experiência fluida para criadores de conteúdo compartilharem suas histórias. Com foco em simplicidade e design intuitivo, a plataforma facilita conexões autênticas entre usuários através de narrativas pessoais.
 
-## Estrutura
-```txt
-.
-|-- backend/
-|-- frontend/
-|-- .vscode/
-|-- README.md
-`-- tsconfig.json
+### Funcionalidades Principais
+- Autenticação segura com JWT
+- Perfis públicos personalizados
+- Criação, edição e gerenciamento de histórias
+- Feed dinâmico em tempo real
+- Sistema de perfis com histórico de publicações
+
+## Arquitetura Técnica
+
+| Camada | Tecnologias |
+|--------|------------|
+| **Backend** | Node.js, Fastify, TypeScript, Prisma, PostgreSQL, JWT |
+| **Frontend** | React, Vite, TypeScript, Tailwind CSS, React Router, Axios |
+
+## Estrutura do Projeto
+
+```
+chronicle/
+├── backend/          # API REST e lógica de negócio
+├── frontend/         # Interface do usuário
+├── .vscode/          # Configurações do editor
+├── README.md         # Este arquivo
+└── tsconfig.json     # Configuração TypeScript compartilhada
 ```
 
-## Como executar
+## Guia de Instalação
 
-### 1. Banco de dados
-O projeto esta configurado para usar PostgreSQL local:
+### Pré-requisitos
+- Node.js 18+
+- PostgreSQL 14+
+- npm ou yarn
+
+### 1. Configuração do Banco de Dados
+
+O projeto utiliza PostgreSQL. Configure a variável de ambiente:
 
 ```env
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/microblog"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/chronicle"
 ```
 
-Se necessario, use o arquivo `backend/.env.example` como referencia.
+Consulte `backend/.env.example` para mais detalhes.
 
-### 2. Backend
+### 2. Inicializar o Backend
+
 ```bash
 cd backend
 npm install
@@ -42,42 +57,62 @@ npx prisma migrate dev --name init
 npm run dev
 ```
 
-API esperada em:
+A API estará disponível em:
 - `http://localhost:3333`
-- `http://localhost:3333/health`
+- `http://localhost:3333/health` (verificação de saúde)
 
-### 3. Frontend
+### 3. Inicializar o Frontend
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Aplicacao esperada em:
+A aplicação estará disponível em:
 - `http://localhost:5173`
 
-### 4. Subir tudo pela raiz
+### 4. Iniciar Tudo de Uma Vez
+
+A partir do diretório raiz:
+
 ```bash
 npm install
 npm run dev
 ```
 
-Esse comando sobe backend e frontend juntos.
+Este comando inicia backend e frontend simultaneamente.
 
-## Build
+## Build para Produção
+
 ```bash
+# Backend
 cd backend
 npm run build
 
+# Frontend
 cd ../frontend
 npm run build
 ```
 
-## Regras de negocio
-1. Visitantes podem ver feed, perfil e posts.
-2. Usuario autenticado pode criar e gerenciar apenas seus posts.
-3. Permissoes devem ser validadas no backend.
-4. O frontend nao e camada de seguranca.
+## Regras de Negócio
 
-## Observacao
-O repositorio contem a implementacao completa do projeto em `backend/` e `frontend/`, pronta para execucao local e publicacao.
+1. **Visitantes** podem visualizar o feed público, perfis e histórias
+2. **Usuários autenticados** podem criar, editar e deletar suas próprias histórias
+3. **Validações de segurança** são executadas no backend
+4. **O frontend** não é considerado camada de segurança
+
+## Modelo de Dados
+
+A aplicação gerencia:
+- **Usuários**: Autenticação e perfis públicos
+- **Histórias**: Conteúdo criado pelos usuários
+- **Perfis**: Informações públicas e histórico de publicações
+
+## Contribuição
+
+Este projeto foi desenvolvido como atividade educacional. Sinta-se livre para explorar, aprender e adaptar conforme necessário.
+
+## Licença
+
+Projeto educacional - Uso livre para fins de aprendizado.

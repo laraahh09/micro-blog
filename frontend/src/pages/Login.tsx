@@ -25,7 +25,7 @@ export default function Login() {
       login(data.user, data.token)
       navigate('/')
     } catch (loginError) {
-      setError(getApiErrorMessage(loginError, 'Nao foi possivel fazer login.'))
+      setError(getApiErrorMessage(loginError, 'Não foi possível fazer login.'))
     } finally {
       setLoading(false)
     }
@@ -36,9 +36,9 @@ export default function Login() {
       <Header />
 
       <main className="mx-auto flex min-h-[calc(100vh-73px)] w-full max-w-5xl items-center justify-center px-4 py-8">
-        <section className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h1 className="text-3xl font-bold text-slate-900">Entrar</h1>
-          <p className="mt-2 text-slate-600">Use seu e-mail e senha para acessar o microblog.</p>
+        <section className="w-full max-w-md rounded-3xl border border-purple-100 bg-white p-6 shadow-sm">
+          <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">Bem-vindo</h1>
+          <p className="mt-2 text-slate-600">Entre em sua conta para compartilhar suas histórias.</p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
@@ -51,8 +51,8 @@ export default function Login() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 autoComplete="email"
-                className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500"
-                placeholder="voce@email.com"
+                className="w-full rounded-2xl border border-purple-200 px-4 py-3 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
+                placeholder="seu@email.com"
                 required
               />
             </div>
@@ -67,7 +67,7 @@ export default function Login() {
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 autoComplete="current-password"
-                className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500"
+                className="w-full rounded-2xl border border-purple-200 px-4 py-3 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
                 placeholder="Sua senha"
                 required
               />
@@ -78,15 +78,15 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-2xl bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
+              className="w-full rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-3 font-semibold text-white hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 transition-shadow"
             >
               {loading ? 'Entrando...' : 'Entrar'}
             </button>
           </form>
 
           <p className="mt-4 text-sm text-slate-600">
-            Ainda nao tem conta?{' '}
-            <Link to="/register" className="font-medium text-blue-600 hover:text-blue-700">
+            Ainda não tem conta?{' '}
+            <Link to="/register" className="font-medium text-purple-600 hover:text-purple-700">
               Criar cadastro
             </Link>
           </p>

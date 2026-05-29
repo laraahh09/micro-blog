@@ -20,7 +20,7 @@ export default function CreatePost() {
       await postsService.create(content)
       navigate('/')
     } catch (createError) {
-      setError(getApiErrorMessage(createError, 'Nao foi possivel criar o post.'))
+      setError(getApiErrorMessage(createError, 'Não foi possível compartilhar a história.'))
     } finally {
       setLoading(false)
     }
@@ -31,21 +31,21 @@ export default function CreatePost() {
       <Header />
 
       <main className="mx-auto w-full max-w-3xl px-4 py-8">
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h1 className="text-3xl font-bold text-slate-900">Novo post</h1>
-          <p className="mt-2 text-slate-600">Escreva um texto curto para publicar no seu perfil.</p>
+        <section className="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm">
+          <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">Compartilhar uma História</h1>
+          <p className="mt-2 text-slate-600">Conte sua história e inspire a comunidade.</p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
               <label htmlFor="content" className="mb-1 block text-sm font-medium text-slate-700">
-                Conteudo
+                Sua História
               </label>
               <textarea
                 id="content"
                 value={content}
                 onChange={(event) => setContent(event.target.value)}
-                className="min-h-40 w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500"
-                placeholder="O que voce quer compartilhar hoje?"
+                className="min-h-40 w-full rounded-2xl border border-purple-200 px-4 py-3 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
+                placeholder="Qual é sua história? Compartilhe seus pensamentos, experiências e momentos especiais..."
                 maxLength={500}
                 required
               />
@@ -57,9 +57,9 @@ export default function CreatePost() {
             <button
               type="submit"
               disabled={loading}
-              className="rounded-2xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-300"
+              className="rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 px-5 py-3 font-semibold text-white hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 transition-shadow"
             >
-              {loading ? 'Publicando...' : 'Publicar post'}
+              {loading ? 'Compartilhando...' : 'Compartilhar História'}
             </button>
           </form>
         </section>
