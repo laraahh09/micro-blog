@@ -37,8 +37,7 @@ export const postsService = {
   },
 
   async update(id: string, content: string) {
-    const response = await api.put<PostItem>(`/posts/${id}`, { content })
-    return response.data
+    await api.put(`/posts/${id}`, { content })
   },
 
   async delete(id: string) {

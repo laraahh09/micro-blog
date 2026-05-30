@@ -20,19 +20,33 @@ const authService = new AuthService()
 export function authController(fastify: FastifyInstance) {
   return {
     async register(request: FastifyRequest, reply: FastifyReply) {
-      const parsed = registerSchema.safeParse(request.body)
-      if (!parsed.success) {
-        return reply.status(400).send({ message: 'Dados invalidos', errors: parsed.error.issues })
-      }
+  console.log('BODY RECEBIDO:', request.body)
 
-      try {
-        const result = await authService.register(parsed.data)
-        return reply.status(201).send(result)
-      } catch (err: unknown) {
-        const message = err instanceof Error ? err.message : 'Erro interno'
-        return reply.status(409).send({ message })
-      }
-    },
+  const parsed = registerSchema.safeParse(request.body)
+
+  if (!parsed.success) {
+    console.log('ERRO ZOD:', parsed.error.flatten())
+
+    return reply.status(400).send({
+      message: 'Dados invalidos',
+      errors: parsed.error.flatten(),
+    })
+  }
+
+  try {
+    console.log('DADOS VALIDADOS:', parsed.data)
+
+    const result = await authService.register(parsed.data)
+
+    return reply.status(201).send(result)
+  } catch (err: unknown) {
+    console.log('ERRO AUTH SERVICE:', err)
+
+    const message = err instanceof Error ? err.message : 'Erro interno'
+
+    return reply.status(409).send({ message })
+  }
+},
 
     async login(request: FastifyRequest, reply: FastifyReply) {
       const parsed = loginSchema.safeParse(request.body)
