@@ -4,7 +4,7 @@ Uma plataforma moderna para compartilhar histórias, experiências e momentos do
 
 ## Visão Geral
 
-Micro-blog é uma aplicação full-stack que oferece uma experiência fluida para criadores de conteúdo compartilharem suas histórias. Com foco em simplicidade e design intuitivo, a plataforma facilita conexões autênticas entre usuários através de narrativas pessoais.
+Micro-blog é uma aplicação full-stack que oferece uma experiência fluida para criadores de conteúdo compartilharem suas histórias. Com foco em simplicidade e design intuitivo, a plataforma facilita conexões entre usuários através de narrativas pessoais.
 
 ### Funcionalidades Principais
 - Autenticação segura com JWT
