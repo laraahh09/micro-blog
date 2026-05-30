@@ -8,7 +8,7 @@ export default function Header() {
     <header className="border-b border-purple-100 bg-gradient-to-r from-purple-50 to-indigo-50">
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4">
         <Link to="/" className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">
-          Chronicle
+          Micro-blog
         </Link>
 
         <nav className="flex items-center gap-3 text-sm text-slate-700">

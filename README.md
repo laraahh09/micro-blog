@@ -1,10 +1,10 @@
-# Chronicle - Plataforma de Histórias Compartilhadas
+# Micro-blog - Plataforma de Histórias Compartilhadas
 
-Uma plataforma moderna para compartilhar histórias, experiências e momentos do dia a dia com a comunidade. Chronicle permite que você crie, edite e compartilhe suas narrativas pessoais de forma simples e elegante.
+Uma plataforma moderna para compartilhar histórias, experiências e momentos do dia a dia com a comunidade. Micro-blog permite que você crie, edite e compartilhe suas narrativas pessoais de forma simples e elegante.
 
 ## Visão Geral
 
-Chronicle é uma aplicação full-stack que oferece uma experiência fluida para criadores de conteúdo compartilharem suas histórias. Com foco em simplicidade e design intuitivo, a plataforma facilita conexões autênticas entre usuários através de narrativas pessoais.
+Micro-blog é uma aplicação full-stack que oferece uma experiência fluida para criadores de conteúdo compartilharem suas histórias. Com foco em simplicidade e design intuitivo, a plataforma facilita conexões autênticas entre usuários através de narrativas pessoais.
 
 ### Funcionalidades Principais
 - Autenticação segura com JWT
@@ -23,7 +23,7 @@ Chronicle é uma aplicação full-stack que oferece uma experiência fluida para
 ## Estrutura do Projeto
 
 ```
-chronicle/
+micro-blog/
 ├── backend/          # API REST e lógica de negócio
 ├── frontend/         # Interface do usuário
 ├── .vscode/          # Configurações do editor
@@ -43,7 +43,7 @@ chronicle/
 O projeto utiliza PostgreSQL. Configure a variável de ambiente:
 
 ```env
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/chronicle"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/microblog"
 ```
 
 Consulte `backend/.env.example` para mais detalhes.
