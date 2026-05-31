@@ -53,6 +53,12 @@ export default function Profile() {
   const totalPages = Math.max(1, Math.ceil(total / POSTS_POR_PAGINA))
   const isOwnProfile = user?.profile.username === profile?.username
 
+  const handlePostDeleted = (postId: string) => {
+  setPosts((currentPosts) =>
+    currentPosts.filter((post) => post.id !== postId)
+  )
+}
+
   return (
     <div className="min-h-screen">
       <Header />
@@ -81,7 +87,7 @@ export default function Profile() {
                 ) : null}
 
                 {posts.map((post) => (
-                  <PostCard key={post.id} post={post} onDeleted={() => void loadProfile(page)} />
+                  <PostCard key={post.id} post={post} onDeleted={() => handlePostDeleted(post.id)} />
                 ))}
               </div>
 

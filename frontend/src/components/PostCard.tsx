@@ -1,83 +1,75 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useAuth } from '../contexts/AuthContext'
-import { getApiErrorMessage } from '../services/getApiErrorMessage'
-import type { PostItem } from '../services/posts.service'
 import { postsService } from '../services/posts.service'
 
 interface PostCardProps {
-  post: PostItem
+  post: any
   onDeleted?: () => void
 }
 
-function formatarData(data: string) {
-  return new Intl.DateTimeFormat('pt-BR', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  }).format(new Date(data))
+export default function PostCard({
+  post,
+  onDeleted,
+}: PostCardProps) {
+  const handleDelete = async () => {
+  const confirmed = window.confirm(
+    'Tem certeza que deseja excluir este post?'
+  )
+
+  if (!confirmed) return
+
+  try {
+    await postsService.delete(post.id)
+      onDeleted?.()
+
+    if (onDeleted) {
+      onDeleted()
+    }
+  } catch (error) {
+    console.error(error)
+    alert('Erro ao excluir post')
+  }
 }
 
-export default function PostCard({ post, onDeleted }: PostCardProps) {
-  const { isAuthenticated, user } = useAuth()
-  const [isDeleting, setIsDeleting] = useState(false)
-  const [error, setError] = useState('')
-
-  const isOwner = isAuthenticated && user?.profile.username === post.profile.username
-
-  async function handleDelete() {
-    const confirmed = window.confirm('Tem certeza que deseja remover esta história?')
-    if (!confirmed) {
-      return
-    }
-
-    try {
-      setIsDeleting(true)
-      setError('')
-      await postsService.delete(post.id)
-      onDeleted?.()
-    } catch (deleteError) {
-      setError(getApiErrorMessage(deleteError, 'Não foi possível remover a história.'))
-    } finally {
-      setIsDeleting(false)
-    }
-  }
-
   return (
-    <article className="rounded-xl border border-purple-100 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
+    <article className="glass rounded-3xl p-6 transition hover:-translate-y-1">
+      <div className="flex gap-4">
+        <div className="h-12 w-12 rounded-full bg-violet-600 flex items-center justify-center font-bold">
+          {post.profile.name?.charAt(0)}
+        </div>
+
+        <div className="flex-1">
           <Link
             to={`/perfil/${post.profile.username}`}
-            className="text-lg font-semibold text-slate-900 hover:text-purple-600 transition-colors"
+            className="font-bold text-lg"
           >
             {post.profile.name}
           </Link>
-          <p className="text-sm text-slate-500">@{post.profile.username}</p>
-        </div>
 
-        <p className="text-sm text-slate-400">{formatarData(post.createdAt)}</p>
+          <p className="text-slate-400 text-sm">
+            @{post.profile.username}
+          </p>
+
+          <p className="mt-4 whitespace-pre-wrap leading-7 text-slate-200">
+            {post.content}
+          </p>
+
+          <div className="mt-4 flex gap-2">
+            <Link
+              to={`/post/editar/${post.id}`}
+              className="rounded-lg bg-blue-600 px-3 py-2 text-sm text-white"
+            >
+              Editar
+            </Link>
+
+            <button
+              onClick={handleDelete}
+              className="rounded-lg bg-red-600 px-3 py-2 text-sm text-white"
+            >
+              Excluir
+            </button>
+          </div>
+        </div>
       </div>
-
-      <p className="mt-4 whitespace-pre-wrap text-slate-700 leading-relaxed">{post.content}</p>
-
-      {isOwner ? (
-        <div className="mt-4 flex items-center gap-4">
-          <Link to={`/post/editar/${post.id}`} className="text-sm font-medium text-purple-600 hover:text-purple-700 transition-colors">
-            Editar
-          </Link>
-          <button
-            type="button"
-            onClick={handleDelete}
-            disabled={isDeleting}
-            className="text-sm font-medium text-red-600 hover:text-red-700 disabled:cursor-not-allowed disabled:text-red-300 transition-colors"
-          >
-            {isDeleting ? 'Removendo...' : 'Remover'}
-          </button>
-        </div>
-      ) : null}
-
-      {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
     </article>
   )
 }

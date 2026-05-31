@@ -1,55 +1,30 @@
+
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 
 export default function Header() {
-  const { isAuthenticated, user, logout } = useAuth()
+ const { isAuthenticated, user, logout } = useAuth()
 
-  return (
-    <header className="border-b border-purple-100 bg-gradient-to-r from-purple-50 to-indigo-50">
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4">
-        <Link to="/" className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">
-          Micro-blog
-        </Link>
+ return (
+  <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+   <div className="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
+    <Link to="/" className="text-3xl font-black tracking-tight">
+      BLOG<span className="text-violet-400">X</span>
+    </Link>
 
-        <nav className="flex items-center gap-3 text-sm text-slate-700">
-          <Link to="/" className="hover:text-purple-600 transition-colors">
-            Histórias
-          </Link>
+    <nav className="flex items-center gap-3">
+      <Link to="/" className="rounded-full px-4 py-2 hover:bg-white/10">Feed</Link>
 
-          {isAuthenticated && user ? (
-            <>
-              <Link to={`/perfil/${user.profile.username}`} className="hover:text-purple-600 transition-colors">
-                Meu Perfil
-              </Link>
-              <Link
-                to="/post/novo"
-                className="rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-2 font-medium text-white hover:shadow-lg transition-shadow"
-              >
-                Compartilhar
-              </Link>
-              <button
-                type="button"
-                onClick={logout}
-                className="rounded-full border border-purple-200 px-4 py-2 hover:bg-purple-50 transition-colors"
-              >
-                Sair
-              </button>
-            </>
-          ) : (
-            <>
-              <Link to="/login" className="hover:text-purple-600 transition-colors">
-                Entrar
-              </Link>
-              <Link
-                to="/register"
-                className="rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 px-4 py-2 font-medium text-white hover:shadow-lg transition-shadow"
-              >
-                Criar Conta
-              </Link>
-            </>
-          )}
-        </nav>
-      </div>
-    </header>
-  )
+      {isAuthenticated ? <>
+        <Link to={`/perfil/${user?.profile.username}`} className="rounded-full px-4 py-2 hover:bg-white/10">Perfil</Link>
+        <Link to="/post/novo" className="rounded-full bg-violet-600 px-5 py-2 font-semibold">Criar Post</Link>
+        <button onClick={logout} className="rounded-full border border-white/10 px-4 py-2">Sair</button>
+      </> : <>
+        <Link to="/login">Entrar</Link>
+        <Link to="/register" className="rounded-full bg-violet-600 px-5 py-2 font-semibold">Cadastrar</Link>
+      </>}
+    </nav>
+   </div>
+  </header>
+ )
 }

@@ -1,13 +1,24 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    @apply bg-gradient-to-br from-purple-50 via-white to-indigo-50 text-slate-900;
+    background:
+      radial-gradient(circle at top left,#4f46e5 0%,transparent 30%),
+      radial-gradient(circle at top right,#7c3aed 0%,transparent 25%),
+      #020617;
+    color: #f8fafc;
   }
 
   #root {
-    @apply min-h-screen;
+    min-height: 100vh;
   }
+}
+
+.glass {
+  backdrop-filter: blur(18px);
+  background: rgba(15,23,42,.65);
+  border: 1px solid rgba(255,255,255,.08);
 }

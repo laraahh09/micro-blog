@@ -93,8 +93,7 @@ export default function EditPost() {
                   id="content"
                   value={content}
                   onChange={(event) => setContent(event.target.value)}
-                  className="min-h-40 w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-blue-500"
-                  maxLength={500}
+                  className="min-h-40 w-full rounded-2xl border border-purple-200 px-4 py-3 text-slate-900 placeholder:text-slate-500 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-200"                  maxLength={500}
                   required
                 />
                 <p className="mt-1 text-sm text-slate-500">{content.length}/500 caracteres</p>

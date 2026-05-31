@@ -44,7 +44,7 @@ export default function CreatePost() {
                 id="content"
                 value={content}
                 onChange={(event) => setContent(event.target.value)}
-                className="min-h-40 w-full rounded-2xl border border-purple-200 px-4 py-3 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
+                className="min-h-40 w-full rounded-2xl border border-purple-200 px-4 py-3 text-slate-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
                 placeholder="Qual é sua história? Compartilhe seus pensamentos, experiências e momentos especiais..."
                 maxLength={500}
                 required
